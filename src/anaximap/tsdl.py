@@ -240,6 +240,7 @@ def getDefaultTileServers():
     # https://raw.githubusercontent.com/klakar/QGIS_resources/master/collections/Geosupportsystem/python/qgis_basemaps.py
     # [sourcetype, title, authconfig, password, license, url, username, zmax, zmin]
 
+    # Keep retired entries as empty slots so existing source IDs stay stable.
     sources = []
     sources.append(["connections-xyz", "Google Maps", "", "", "", "https://mt.google.com/vt/lyrs=m&x=%xTile%&y=%yTile%&z=%zoom%", "", "19", "0"])
     sources.append(["connections-xyz", "Google Satellite", "", "", "", "https://mt.google.com/vt/lyrs=s&x=%xTile%&y=%yTile%&z=%zoom%", "", "19", "0"])
@@ -247,28 +248,32 @@ def getDefaultTileServers():
     sources.append(["connections-xyz", "Google Terrain Hybrid", "", "", "", "https://mt.google.com/vt/lyrs=p&x=%xTile%&y=%yTile%&z=%zoom%", "", "19", "0"])
     sources.append(["connections-xyz", "Google Satellite Hybrid", "", "", "", "https://mt.google.com/vt/lyrs=y&x=%xTile%&y=%yTile%&z=%zoom%", "", "19", "0"])
     sources.append(["connections-xyz", "US National Map Imagery", "", "", "Public Domain (Excluding Alaska) https://basemap.nationalmap.gov/arcgis/rest/services/USGSImageryOnly/MapServer", "https://basemap.nationalmap.gov/arcgis/rest/services/USGSImageryOnly/MapServer/tile/%zoom%/%yTile%/%xTile%", "", "16", "0"]),
-    sources.append(["connections-xyz", "Stamen Terrain", "", "", "Map tiles by Stamen Design, under CC BY 3.0. Data by OpenStreetMap, under ODbL", "http://tile.stamen.com/terrain/%zoom%/%xTile%/%yTile%.png", "", "20", "0"])
-    sources.append(["connections-xyz", "Stamen Toner", "", "", "Map tiles by Stamen Design, under CC BY 3.0. Data by OpenStreetMap, under ODbL", "http://tile.stamen.com/toner/%zoom%/%xTile%/%yTile%.png", "", "20", "0"])
-    sources.append(["connections-xyz", "Stamen Toner Light", "", "", "Map tiles by Stamen Design, under CC BY 3.0. Data by OpenStreetMap, under ODbL", "http://tile.stamen.com/toner-lite/%zoom%/%xTile%/%yTile%.png", "", "20", "0"])
-    sources.append(["connections-xyz", "Stamen Watercolor", "", "", "Map tiles by Stamen Design, under CC BY 3.0. Data by OpenStreetMap, under ODbL", "http://tile.stamen.com/watercolor/%zoom%/%xTile%/%yTile%.jpg", "", "18", "0"])
-    sources.append(["connections-xyz", "Wikimedia Map", "", "", "OpenStreetMap contributors, under ODbL", "https://maps.wikimedia.org/osm-intl/%zoom%/%xTile%/%yTile%.png", "", "20", "1"])
-    sources.append(["connections-xyz", "Wikimedia Hike Bike Map", "", "", "OpenStreetMap contributors, under ODbL", "http://tiles.wmflabs.org/hikebike/%zoom%/%xTile%/%yTile%.png", "", "17", "1"])
+    sources.append(None)  # Stamen Terrain
+    sources.append(None)  # Stamen Toner
+    sources.append(None)  # Stamen Toner Light
+    sources.append(None)  # Stamen Watercolor
+    sources.append(None)  # Wikimedia Map
+    sources.append(None)  # Wikimedia Hike Bike Map
     sources.append(["connections-xyz", "Esri Boundaries Places", "", "", "", "https://server.arcgisonline.com/ArcGIS/rest/services/Reference/World_Boundaries_and_Places/MapServer/tile/%zoom%/%yTile%/%xTile%", "", "20", "0"])
-    sources.append(["connections-xyz", "Esri Gray (dark)", "", "", "", "http://services.arcgisonline.com/ArcGIS/rest/services/Canvas/World_Dark_Gray_Base/MapServer/tile/%zoom%/%yTile%/%xTile%", "", "16", "0"])
-    sources.append(["connections-xyz", "Esri Gray (light)", "", "", "", "http://services.arcgisonline.com/ArcGIS/rest/services/Canvas/World_Light_Gray_Base/MapServer/tile/%zoom%/%yTile%/%xTile%", "", "16", "0"])
-    sources.append(["connections-xyz", "Esri National Geographic", "", "", "", "http://services.arcgisonline.com/ArcGIS/rest/services/NatGeo_World_Map/MapServer/tile/%zoom%/%yTile%/%xTile%", "", "12", "0"])
-    sources.append(["connections-xyz", "Esri Ocean", "", "", "", "https://services.arcgisonline.com/ArcGIS/rest/services/Ocean/World_Ocean_Base/MapServer/tile/%zoom%/%yTile%/%xTile%", "", "10", "0"])
+    sources.append(["connections-xyz", "Esri Gray (dark)", "", "", "", "https://services.arcgisonline.com/ArcGIS/rest/services/Canvas/World_Dark_Gray_Base/MapServer/tile/%zoom%/%yTile%/%xTile%", "", "16", "0"])
+    sources.append(["connections-xyz", "Esri Gray (light)", "", "", "", "https://services.arcgisonline.com/ArcGIS/rest/services/Canvas/World_Light_Gray_Base/MapServer/tile/%zoom%/%yTile%/%xTile%", "", "16", "0"])
+    sources.append(["connections-xyz", "Esri National Geographic", "", "", "", "https://services.arcgisonline.com/ArcGIS/rest/services/NatGeo_World_Map/MapServer/tile/%zoom%/%yTile%/%xTile%", "", "12", "0"])
+    sources.append(["connections-xyz", "Esri Ocean", "", "", "Esri, Garmin, GEBCO, NOAA NGDC, and other contributors. See Esri service terms.", "https://services.arcgisonline.com/ArcGIS/rest/services/Ocean/World_Ocean_Base/MapServer/tile/%zoom%/%yTile%/%xTile%", "", "10", "0"])
     sources.append(["connections-xyz", "Esri Satellite", "", "", "", "https://server.arcgisonline.com/ArcGIS/rest/services/World_Imagery/MapServer/tile/%zoom%/%yTile%/%xTile%", "", "17", "0"])
     sources.append(["connections-xyz", "Esri Standard", "", "", "", "https://server.arcgisonline.com/ArcGIS/rest/services/World_Street_Map/MapServer/tile/%zoom%/%yTile%/%xTile%", "", "17", "0"])
     sources.append(["connections-xyz", "Esri Terrain", "", "", "", "https://server.arcgisonline.com/ArcGIS/rest/services/World_Terrain_Base/MapServer/tile/%zoom%/%yTile%/%xTile%", "", "13", "0"])
     sources.append(["connections-xyz", "Esri Transportation", "", "", "", "https://server.arcgisonline.com/ArcGIS/rest/services/Reference/World_Transportation/MapServer/tile/%zoom%/%yTile%/%xTile%", "", "20", "0"])
-    sources.append(["connections-xyz", "Esri Topo World", "", "", "", "http://services.arcgisonline.com/ArcGIS/rest/services/World_Topo_Map/MapServer/tile/%zoom%/%yTile%/%xTile%", "", "20", "0"])
-    sources.append(["connections-xyz", "OpenStreetMap Standard", "", "", "OpenStreetMap contributors, CC-BY-SA", "http://tile.openstreetmap.org/%zoom%/%xTile%/%yTile%.png", "", "19", "0"])
-    sources.append(["connections-xyz", "OpenStreetMap H.O.T.", "", "", "OpenStreetMap contributors, CC-BY-SA", "http://tile.openstreetmap.fr/hot/%zoom%/%xTile%/%yTile%.png", "", "19", "0"])
-    sources.append(["connections-xyz", "OpenStreetMap Monochrome", "", "", "OpenStreetMap contributors, CC-BY-SA", "http://tiles.wmflabs.org/bw-mapnik/%zoom%/%xTile%/%yTile%.png", "", "19", "0"])
+    sources.append(["connections-xyz", "Esri Topo World", "", "", "", "https://services.arcgisonline.com/ArcGIS/rest/services/World_Topo_Map/MapServer/tile/%zoom%/%yTile%/%xTile%", "", "20", "0"])
+    sources.append(["connections-xyz", "OpenStreetMap Standard", "", "", "© OpenStreetMap contributors, ODbL", "https://tile.openstreetmap.org/%zoom%/%xTile%/%yTile%.png", "", "19", "0"])
+    sources.append(["connections-xyz", "OpenStreetMap H.O.T.", "", "", "© OpenStreetMap contributors, ODbL", "https://a.tile.openstreetmap.fr/hot/%zoom%/%xTile%/%yTile%.png", "", "19", "0"])
+    sources.append(None)  # OpenStreetMap Monochrome
     sources.append(["connections-xyz", "OpenTopoMap", "", "", "Kartendaten: © OpenStreetMap-Mitwirkende, SRTM | Kartendarstellung: © OpenTopoMap (CC-BY-SA)", "https://tile.opentopomap.org/%zoom%/%xTile%/%yTile%.png", "", "17", "1"])
-    sources.append(["connections-xyz", "CartoDb Dark Matter", "", "", "Map tiles by CartoDB, under CC BY 3.0. Data by OpenStreetMap, under ODbL.", "http://basemaps.cartocdn.com/dark_all/%zoom%/%xTile%/%yTile%.png", "", "20", "0"])
-    sources.append(["connections-xyz", "CartoDb Positron", "", "", "Map tiles by CartoDB, under CC BY 3.0. Data by OpenStreetMap, under ODbL.", "http://basemaps.cartocdn.com/light_all/%zoom%/%xTile%/%yTile%.png", "", "20", "0"])
+    sources.append(["connections-xyz", "CartoDb Dark Matter", "", "", "Map tiles by CartoDB, under CC BY 3.0. Data by OpenStreetMap, under ODbL.", "https://basemaps.cartocdn.com/dark_all/%zoom%/%xTile%/%yTile%.png", "", "20", "0"])
+    sources.append(["connections-xyz", "CartoDb Positron", "", "", "Map tiles by CartoDB, under CC BY 3.0. Data by OpenStreetMap, under ODbL.", "https://basemaps.cartocdn.com/light_all/%zoom%/%xTile%/%yTile%.png", "", "20", "0"])
+    sources.append(["connections-xyz", "Esri Ocean Reference", "", "", "Esri, GEBCO, NOAA, National Geographic, Garmin, HERE, Geonames.org, and other contributors. See Esri service terms.", "https://server.arcgisonline.com/ArcGIS/rest/services/Ocean/World_Ocean_Reference/MapServer/tile/%zoom%/%yTile%/%xTile%", "", "10", "0"])
+    sources.append(["connections-xyz", "EMODnet Bathymetry", "", "", "Credit EMODnet Bathymetry and the data providers.", "https://tiles.emodnet-bathymetry.eu/latest/mean_atlas_land/web_mercator/%zoom%/%xTile%/%yTile%.png", "", "15", "0"])
+    sources.append(["connections-xyz", "OpenSeaMap Seamarks", "", "", "© OpenSeaMap and OpenStreetMap contributors.", "https://tiles.openseamap.org/seamark/%zoom%/%xTile%/%yTile%.png", "", "18", "0"])
+    sources.append(["connections-xyz", "NASA GIBS Sea Surface Temperature", "", "", "Credit NASA EOSDIS GIBS and the GHRSST MUR data providers.", "https://gibs.earthdata.nasa.gov/wmts/epsg3857/best/GHRSST_L4_MUR_Sea_Surface_Temperature/default/GoogleMapsCompatible_Level7/%zoom%/%yTile%/%xTile%.png", "", "7", "0"])
     return sources
 
 
@@ -277,7 +282,8 @@ def printDefaultTileSources():
           "IDs are prone to change, we recommend you use this as a reference and hardcode your URLs. "
           "Use the IDs anywhere a Tile server URL can be used")
     for i, source in enumerate(getDefaultTileServers()):
-        printDefaultSourceData(source, i)
+        if source is not None:
+            printDefaultSourceData(source, i)
 
 
 def printDefaultSourceData(source, i=""):
@@ -453,14 +459,18 @@ def main():
         prefs = interactivePromptPrefs()
 
     try:
-        tid = int(prefs.tileServer)
-        tileSource = getDefaultTileServers()[tid]
-
-        print("Using", tileSource[1], "as Tile Server Source")
-        printDefaultSourceData(tileSource)
-        prefs.tileServer = getDefaultTileServers()[tid][5]
+        source_id = int(prefs.tileServer)
     except ValueError:
         pass
+    else:
+        sources = getDefaultTileServers()
+        if not 0 <= source_id < len(sources) or sources[source_id] is None:
+            print(f"Tile source ID {source_id} is unavailable. Run anaxi --printSourcesAndExit.", file=sys.stderr)
+            return 2
+        tile_source = sources[source_id]
+        print("Using", tile_source[1], "as Tile Server Source")
+        printDefaultSourceData(tile_source)
+        prefs.tileServer = tile_source[5]
 
     if not getFileExtension(prefs.tileServer):
         print("WARNING: The source you've given does not have a filetype extension. "
@@ -469,7 +479,6 @@ def main():
     #prefs = AnaxiPreferences(latStart=42.363531, lonStart=-71.096362, latEnd=42.354185, lonEnd=-71.069741,
     #                                zoom=17, tileServer="https://c.tile.openstreetmap.org/%zoom%/%xTile%/%yTile%.png")
 
-    #prefs.tileServer = "http://tile.stamen.com/terrain-background/%zoom%/%xTile%/%yTile%.jpg"
     #prefs.tileServer = "https://api.maptiler.com/maps/hybrid/256/%zoom%/%xTile%/%yTile%.jpg?key={}".format(os.getenv("MAPTILER"))
 
     return processTileParams(prefs)
